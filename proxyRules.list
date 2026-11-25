@@ -13,6 +13,7 @@ DOMAIN-SUFFIX,google-analytics.com
 DOMAIN-SUFFIX,googleapis.com
 DOMAIN-SUFFIX,googletagmanager.com
 DOMAIN-SUFFIX,gstatic.com
+DOMAIN-SUFFIX,g.co
 
 DOMAIN-SUFFIX,cloudflare.net
 DOMAIN-SUFFIX,cloudflare-dns.com
