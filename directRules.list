@@ -9,6 +9,7 @@ IP-CIDR,240.0.0.0/4,no-resolve
 
 DOMAIN-SUFFIX,cn.bing.com
 DOMAIN-SUFFIX,bilibili.com
+DOMAIN-SUFFIX,api.deepseek.com
 DOMAIN-SUFFIX,b23.tv
 DOMAIN-SUFFIX,acfun.cn
 DOMAIN-SUFFIX,weibo.com
