@@ -298,6 +298,9 @@ DOMAIN-KEYWORD,cdninstagram
 
 DOMAIN-SUFFIX,facebook.com
 DOMAIN-SUFFIX,fbcdn.net
+DOMAIN-SUFFIX,meta.ai
+DOMAIN-SUFFIX,muse.ai
+DOMAIN-SUFFIX,meta.com
 
 DOMAIN-SUFFIX,x.com
 DOMAIN-SUFFIX,x.ai
@@ -311,6 +314,9 @@ DOMAIN-SUFFIX,tdesktop.com
 DOMAIN-SUFFIX,t.me
 DOMAIN-SUFFIX,telegra.ph
 DOMAIN-SUFFIX,telegram.org
+DOMAIN-SUFFIX,cdn-telegram.org
+DOMAIN-SUFFIX,telegram-cdn.org
+
 
 DOMAIN-SUFFIX,gitlab.com
 DOMAIN-SUFFIX,bitbucket.org
