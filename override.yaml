@@ -99,34 +99,66 @@ rule-providers:
 dns:
   enable: true
   ipv6: *ipv6_enabled
+  listen: ':53'
+
   enhanced-mode: fake-ip
   fake-ip-range: 198.18.0.1/16
+  fake-ip-range6: 'fdfe:dcba:9876::1/64'
 
+  # Fake-IP 规则模式
   fake-ip-filter-mode: rule
   fake-ip-filter:
+    # 局域网及特殊用途域名
     - DOMAIN-SUFFIX,lan,real-ip
     - DOMAIN-SUFFIX,local,real-ip
-    - RULE-SET,proxyRules,fake-ip
-    - MATCH,real-ip
+    - DOMAIN-SUFFIX,arpa,real-ip
 
-  # 默认 DNS，普通域名继续走传统 DNS
-  nameserver:
+    # 时间同步
+    - DOMAIN-KEYWORD,ntp,real-ip
+    - DOMAIN-REGEX,^time\..*\.com$,real-ip
+
+    # 网络连通性检测
+    - DOMAIN,localhost.ptlogin2.qq.com,real-ip
+    - DOMAIN-SUFFIX,msftncsi.com,real-ip
+    - DOMAIN,www.msftconnecttest.com,real-ip
+
+    # 代理规则使用 Fake-IP
+    - RULE-SET,proxyRules,fake-ip
+    - MATCH,fake-ip
+
+  # 用于解析 DNS 服务器自身的域名
+  default-nameserver:
     - 223.5.5.5
     - 119.29.29.29
 
-  # proxyRules 强制使用加密 DNS
+  # 普通域名使用传统 DNS
+  nameserver:
+    - "https://dns.google/dns-query#节点选择"
+    - "https://cloudflare-dns.com/dns-query#节点选择"
+
+  # 代理域名使用加密 DNS
   nameserver-policy:
     "rule-set:proxyRules":
-      - https://dns.google/dns-query
-      - https://cloudflare-dns.com/dns-query
-      - https://dns.alidns.com/dns-query
+      - "https://dns.google/dns-query#节点选择"
+      - "https://cloudflare-dns.com/dns-query#节点选择"
 
-  # DIRECT 流量仍允许使用系统 DNS
+  # 代理节点自身的域名解析
+  proxy-server-nameserver:
+    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
+  # DIRECT 域名允许系统 DNS
   direct-nameserver:
-    - system
+    - https://dns.alidns.com/dns-query
+    - 223.5.5.5
 
-  # 防止 direct-nameserver 覆盖 nameserver-policy
+  # DIRECT 重解析遵循 DNS 策略
   direct-nameserver-follow-policy: true
+
+  # 其他 DNS 行为
+  prefer-h3: false
+  respect-rules: false
+  use-hosts: false
+  use-system-hosts: false
 
 rules:
   - RULE-SET,rejectRules,广告拦截
